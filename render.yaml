@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: fitwise-assessment
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fitwise-db
+          property: connectionString
+databases:
+  - name: fitwise-db
+    region: singapore
+    plan: free
+    databaseName: fitwise
+    user: fitwise

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitWise · 体重目标测评</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true">
+          <path
+            fill="#126552"
+            d="M1 17Q19 19 19 35Q3 34 1 17M6 1Q24 3 23 21Q8 17 6 1M23 34Q20 13 37 8Q38 26 23 34"
+          /></svg
+        >FitWise</strong
+      ><button id="help">测评说明 <span>?</span></button>
+    </header>
+    <main>
+      <aside>
+        <div class="tag">●　体重目标测评</div>
+        <h1>找到你的<br />健康节奏<span>。</span></h1>
+        <p>回答 4 组问题，了解身体现状，<br />看看离你的目标还有多远。</p>
+      </aside>
+      <section>
+        <div id="status" role="status"></div>
+        <div id="screen"></div>
+        <p id="error" role="alert"></p>
+      </section>
+    </main>
+    <footer>
+      <div>仅供 20–70 岁成人体验，结果为估算，不能替代医疗建议。</div>
+      <button id="delete">清除测评记录</button>
+    </footer>
+    <dialog>
+      <article></article>
+      <form method="dialog"><button class="primary">知道了</button></form>
+    </dialog>
+  </body>
+</html>
