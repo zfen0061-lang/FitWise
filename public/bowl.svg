@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 540">
+<defs>
+<pattern id="cloth" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="#fffbee" d="M0 0h40v40H0z"/><path opacity=".45" stroke="#79a5e1" stroke-width="20" d="M0 10h40M10 0v40"/></pattern>
+<pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path stroke="#e6c792" stroke-width="4" stroke-linecap="round" d="M8 6v6m16 7v6M3 25l4-4"/></pattern>
+<filter id="shade" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="3" dy="12" stdDeviation="8" flood-color="#402b16" flood-opacity=".19"/></filter>
+<g id="leaf"><path d="M0 0Q-32-9-28-35Q-52-55-28-64Q-28-88-10-86Q5-105 20-81Q46-81 35-55Q54-34 29-25Q24-1 0 0" fill="currentColor"/><path d="M0 0L2-75M0-32l-16-18M0-43l20-15" fill="none" stroke="#224f35" stroke-opacity=".55" stroke-width="3"/></g>
+<g id="tom"><circle r="32" fill="#ce3821"/><circle cy="-4" r="30" fill="#fd6042"/><circle cy="-4" r="23" fill="#eb3e21"/><path d="M-25-5Q-5-3 8-26Q-2-3 21 10Q1-1-9 18Q-4-5-25-5" fill="#ff9572"/><path stroke="#ffc369" stroke-linecap="round" stroke-width="4" d="M-10-16l2 4m-8 15 4 1M9 9L6 7m9-18-4 2"/></g>
+<g id="avo"><path fill="#294d26" d="M0 0C-8 87 64 137 155 93Q34 121 0 0"/><path fill="#93be45" d="M0 0Q-2 141 155 93L132 57Q46 87 30-8Z"/><path fill="#d5e96e" d="M8-2Q24 119 148 83L132 57Q46 87 30-8Z"/></g>
+<g id="pepper"><path stroke="#392d28" stroke-linecap="round" stroke-width="5" d="M0 0l4 3m15-7 3-2m15 25-3 3m-26 9 5-3m5 24 5 1m35-22 2-4"/></g>
+</defs>
+<g transform="rotate(-16 310 260)"><rect x="134" y="68" width="365" height="422" rx="14" fill="url(#cloth)"/></g>
+<g filter="url(#shade)">
+<circle cx="312" cy="263" r="210" fill="#f4eddd"/>
+<circle cx="312" cy="256" r="209" fill="#fffef7"/>
+<circle cx="312" cy="256" r="191" fill="none" stroke="#e0dac4" stroke-width="3"/>
+<circle cx="312" cy="256" r="177" fill="#fbe9bf"/><circle cx="312" cy="256" r="173" fill="url(#grain)"/>
+</g>
+<g color="#44804a"><use href="#leaf" transform="translate(215 220) rotate(-62)"/><use href="#leaf" transform="translate(253 181) rotate(-39)"/><use href="#leaf" transform="translate(293 177)"/><use href="#leaf" transform="translate(222 278) rotate(-90)"/><use href="#leaf" transform="translate(268 244) rotate(-23)"/></g>
+<g color="#86b83d"><use href="#leaf" transform="translate(221 233) rotate(4)"/><use href="#leaf" transform="translate(239 215) rotate(-37)"/><use href="#leaf" transform="translate(215 305) rotate(-67)"/><use href="#leaf" transform="translate(313 211) rotate(9)"/></g>
+<g transform="translate(364 105) rotate(35)"><rect y="12" width="158" height="115" rx="30" fill="#bc4829"/><rect width="158" height="115" rx="28" fill="#ff8859"/><path d="M5 28Q28 43 44 114M21 4Q56 43 68 115M49 1Q80 34 93 115M77 1Q114 44 120 113M108 1Q135 30 148 98M137 6L157 39" fill="none" stroke="#ffc999" stroke-width="7"/><use href="#pepper" transform="translate(52 26)"/></g>
+<g transform="translate(388 287) rotate(78) scale(.79)"><use href="#avo" x="-8" y="99"/><use href="#avo" x="-3" y="65"/><use href="#avo" y="32"/><use href="#avo"/></g>
+<use href="#tom" transform="translate(204 164) rotate(34)"/><use href="#tom" transform="translate(168 222) rotate(-58)"/><use href="#tom" transform="translate(231 226)"/>
+<path fill="#d5ae60" d="M356 321C364 258 497 245 470 319C449 389 331 410 356 321"/>
+<path fill="#fffdf3" d="M356 311C373 259 487 236 470 309C449 379 331 400 356 311"/>
+<circle cx="406" cy="318" r="34" fill="#ff970b"/><circle cx="405" cy="314" r="31" fill="#ffbf0f"/>
+<use href="#pepper" transform="translate(376 300) scale(.77)"/>
+<use href="#pepper" transform="translate(219 310) rotate(42)"/>
+<g transform="translate(290 267) rotate(-34)" color="#246343"><use href="#leaf" transform="scale(.47)"/><use href="#leaf" transform="rotate(117) scale(.39)"/><use href="#leaf" transform="rotate(237) scale(.4)"/></g>
+<g transform="translate(553 112) rotate(13)" filter="url(#shade)"><path d="M-12 88L-17 316Q0 338 17 316L12 88Q32 72 26 38L23 0H17L15 59H6L4 0H-4L-6 59H-15L-17 0H-23L-26 38Q-32 72-12 88" fill="#233e34"/><path stroke="#789686" stroke-width="4" d="M-7 106L-9 303"/></g>
+<g color="#408257"><use href="#leaf" transform="translate(86 362) rotate(-25) scale(.56)"/><use href="#leaf" transform="translate(87 362) rotate(34) scale(.37)"/></g>
+<g stroke="#ff703f" stroke-linecap="round" stroke-width="7"><path d="M83 163l-30-18m47-3-28-39m46 23-4-25M489 454l19 27m1-43 29 17"/></g></svg>

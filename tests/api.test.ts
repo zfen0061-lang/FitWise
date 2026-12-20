@@ -65,16 +65,16 @@ test("fixed date, units, rounding and formula", () => {
 });
 test("boundaries, nonfinite, hostile types and inconsistent goals", () => {
   for (const patch of [
-    { age: 19 },
+    { age: 17 },
     { age: 71 },
     { height: 0 },
-    { height: 211 },
+    { height: 251 },
     { weight: NaN },
     { weight: Infinity },
     { age: "30" },
     { weight: 65.11 },
     { target: 70 },
-    { target: 35 },
+    { target: 29 },
     { target: -1 },
     { height: null },
     { weight: 201 },
@@ -82,7 +82,8 @@ test("boundaries, nonfinite, hostile types and inconsistent goals", () => {
     { extra: 1 },
   ])
     assert.throws(() => calculate({ ...person, ...patch } as any));
-  for (const age of [20, 70]) assert.ok(calculate({ ...person, age }).kcal > 0);
+  for (const age of [20, 70])
+    assert.ok(calculate({ ...person, age }).kcal! > 0);
 });
 test("ordering, strict schemas, duplicate retry and concurrent writers", async () => {
   const k = await session();
@@ -127,4 +128,63 @@ test("resume, isolate users, prevent premium leaks, unlock, recalculate and eras
   assert.equal((await call("/report", k)).report.weeks, 12);
   await call("/assessment", k, "DELETE");
   await call("/report", k, "GET", undefined, 401);
+});
+
+import { chinaDay, shift } from "../src/plan.ts";
+const params = {
+  minutes: 20,
+  place: "home",
+  gear: "none",
+  routine: "desk",
+  food: "canteen",
+  diet: "plant",
+};
+test("plan access, diet, calendar, isolated swaps, idempotent check-ins and weight changes", async () => {
+  const k = await session(),
+    today = chinaDay();
+  for (const [i, d] of parts.entries()) await save(k, i + 1, d);
+  const plan = await call("/plan", k, "PUT", params);
+  assert.equal(plan.days.length, 1);
+  assert.equal(plan.days[0].move.mins, 20);
+  assert.ok(plan.days[0].noon.title.includes("豆腐"));
+  const put = (change: unknown, day = today, status = 200) =>
+    call("/journal", k, "PUT", { day, change }, status);
+  await put({ weight: 25 }, today, 422);
+  await put({ weight: 65 }, shift(today, 1), 422);
+  await put({ item: "move", done: true }, shift(today, -1), 422);
+  await put({ item: "move", done: true });
+  await put({ item: "move", done: true });
+  const swapped = await put({ swap: "noon", choice: 1 });
+  assert.notEqual(swapped.days[0].noon.title, plan.days[0].noon.title);
+  assert.equal(swapped.logs[0].flags.move, true);
+  await put({ weight: 61.2 });
+  assert.equal((await put({ weight: 60.5 })).logs[0].weight, 60.5);
+  assert.equal((await put({ weight: null })).logs[0].weight, null);
+  await call("/pay", k, "POST");
+  const week = await call("/plan", k, "PUT", {
+    ...params,
+    place: "out",
+    minutes: 10,
+  });
+  assert.equal(week.days.length, 7);
+  assert.ok(week.days.every((d: any) => d.move.mins <= 10));
+  assert.equal(week.days[0].move.title, "公园散步");
+  const other = await session();
+  for (const [i, d] of parts.entries()) await save(other, i + 1, d);
+  assert.deepEqual((await call("/plan", other)).logs, []);
+  await call("/plan", other, "PUT", { ...params, minutes: 17 }, 422);
+});
+test("young adults and expanded height and weight range get activity plans without calorie targets", async () => {
+  for (const height of [130, 250])
+    assert.equal(
+      calculate({ ...person, age: 18, height, weight: 35, target: 30 }).mode,
+      "habits",
+    );
+  const k = await session();
+  for (const [i, d] of parts.entries())
+    await save(k, i + 1, i === 1 ? { age: 18, sex: "f" } : d);
+  const r = await call("/report", k);
+  assert.equal(r.report.kcal, undefined);
+  assert.equal((await call("/plan", k, "PUT", params)).days.length, 7);
+  await call("/pay", k, "POST", {}, 409);
 });

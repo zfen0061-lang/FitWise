@@ -15,3 +15,16 @@ CREATE TABLE IF NOT EXISTS subscriptions(
  paid_at timestamptz,
  CHECK ((subscription_status='active')=(paid_at IS NOT NULL))
 );
+
+CREATE TABLE IF NOT EXISTS preferences(
+ user_id uuid PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+ settings jsonb NOT NULL,
+ start_date date NOT NULL
+);
+CREATE TABLE IF NOT EXISTS journal(
+ user_id uuid REFERENCES users ON DELETE CASCADE,
+ day date NOT NULL,
+ flags jsonb NOT NULL DEFAULT '{}',
+ weight numeric(4,1) CHECK(weight BETWEEN 30 AND 200),
+ PRIMARY KEY(user_id,day)
+);
